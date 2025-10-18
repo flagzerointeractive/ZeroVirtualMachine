@@ -2,7 +2,7 @@
 
 For Information about ZVM Specifics Please Visit [ this link.](https://github.com/flagzerointeractive/ZVM-SPEC)
 
-Assmbler can be found [Here.](https://github.com/flagzerointeractive/ZeroAssembler)
+Assembler can be found [Here.](https://github.com/flagzerointeractive/ZeroAssembler)
 
 **About ZVM**
 
