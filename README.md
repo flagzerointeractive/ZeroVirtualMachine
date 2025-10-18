@@ -1,3 +1,4 @@
+[![CodeFactor](https://www.codefactor.io/repository/github/flagzerointeractive/zerovirtualmachine/badge)](https://www.codefactor.io/repository/github/flagzerointeractive/zerovirtualmachine)
 
 For Information about ZVM Specifics Please Visit [ this link.](https://github.com/flagzerointeractive/ZVM-SPEC)
 
