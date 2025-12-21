@@ -607,94 +607,79 @@ class ZVM {
                     i8 Reg1 = VerifyRegister(Chunks[1]);
                     i8 Reg2 = VerifyRegister(Chunks[2]);
 
-                    int64_t Val1 = *reinterpret_cast<int64_t*>(&Registers[Reg1]);
-                    int64_t Val2 = *reinterpret_cast<int64_t*>(&Registers[Reg2]);
+                    i64 Val1 = Registers[Reg1];
+                    i64 Val2 = Registers[Reg2];
                     
                     if (Val1 == Val2) {
-                        CompareStatus = 1; 
-                    }
-
-                    if (Val1 != Val2) {
-                        CompareStatus = 4; 
-                    }
-
-                    if (Val1 < Val2) {
-                        CompareStatus = 2; 
-                    }
-
-                    if (Val1 > Val2) {
-                        CompareStatus = 3; 
-                    }
-                    if (Val1 <= Val2) {
-                        CompareStatus = 4; 
-                    }
-
-                    if (Val1 >= Val2) {
-                        CompareStatus = 5; 
+                        CompareStatus = 1;
+                    } else if (Val1 < Val2) {
+                        CompareStatus = 2;
+                    } else {
+                        CompareStatus = 3;
                     }
 
                     ProgramCounter += 1;
                     break;
                 }
-                
+
                 case BIE:
                     if (CompareStatus == 1) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
-                
+
                 case BIN:
-                    if (CompareStatus == 4) {
+                    if (CompareStatus != 1) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
-                
-                case BIG:
+
+                case BIG: 
                     if (CompareStatus == 3) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
-                
-                case BIL:
+
+                case BIL: 
                     if (CompareStatus == 2) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
-                
+
                 case BIGE:
-                    if (CompareStatus == 5) {
+                    if (CompareStatus == 3 || CompareStatus == 1) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
-                
-                case BILE:
-                    if (CompareStatus == 4) {
+
+                case BILE:  
+                    if (CompareStatus == 2 || CompareStatus == 1) {
                         StackPush(ProgramCounter + 2);
                         ProgramCounter = TRAM[ProgramCounter + 1];
+                        CompareStatus = 0;
                     } else {
                         ProgramCounter += 2;
                     }
-                    CompareStatus = 0;
                     break;
 
                 case ANDR: {
